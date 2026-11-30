@@ -32,15 +32,18 @@
       padding: 16px;
       background-color: var(--bg-canvas);
       color: #1e293b;
+      overflow-x: hidden;
     }
     .dashboard-container {
       max-width: 1440px;
+      width: 100%;
       margin: 0 auto;
       background: #ffffff;
       border: 2px solid #cbd5e1;
       border-radius: 8px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
       padding: 16px;
+      min-width: 0;
     }
     /* แบนเนอร์หัวข้อไล่เฉดสีเขียวมะนาวตามต้นแบบ */
     .top-banner {
@@ -50,9 +53,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 14px;
       border-radius: 6px;
+      min-width: 0;
     }
     .badge-agency {
       background: var(--moac-green-dark);
@@ -63,11 +67,12 @@
       font-weight: 700;
       white-space: nowrap;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
     }
     /* แถบตัวกรอง 4 คอลัมน์ */
     .control-bar {
       display: grid;
-      grid-template-columns: 1.15fr 1.4fr 1.25fr 1.85fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.4fr) minmax(0, 1.25fr) minmax(0, 1.85fr);
       gap: 12px;
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
@@ -75,6 +80,10 @@
       border-radius: 6px;
       margin-bottom: 14px;
       align-items: end;
+      min-width: 0;
+    }
+    .control-group {
+      min-width: 0;
     }
     .control-group label {
       display: block;
@@ -85,6 +94,7 @@
     }
     .control-select {
       width: 100%;
+      max-width: 100%;
       padding: 8px 12px;
       font-size: 0.92rem;
       font-weight: 700;
@@ -100,10 +110,27 @@
       border-color: var(--moac-green-mid);
       background: #ffffff;
     }
+    .mini-select {
+      width: auto;
+      max-width: 100%;
+      padding: 5px 9px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      border: 1.5px solid #94a3b8;
+      background: #f1f5f9;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mini-select:focus {
+      outline: none;
+      border-color: var(--moac-green-mid);
+      background: #ffffff;
+    }
     /* ปุ่มเลือกช่วงเวลา 1-10 ปี แบบ 2 แถว 6 คอลัมน์ */
     .period-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 5px;
     }
     .year-pill {
@@ -118,6 +145,7 @@
       text-align: center;
       transition: all 0.15s ease;
       white-space: nowrap;
+      min-width: 0;
     }
     .year-pill:hover:not(.active) {
       background: var(--moac-green-light);
@@ -135,14 +163,16 @@
     /* การ์ดตัวชี้วัดสรุปผล 7 ใบ */
     .scorecards-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 14px;
+      min-width: 0;
     }
     .scorecard {
       text-align: center;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
     .scorecard-title {
       font-size: 0.82rem;
@@ -165,6 +195,7 @@
       justify-content: center;
       align-items: center;
       transition: transform 0.15s ease;
+      min-width: 0;
     }
     .scorecard-box:hover {
       transform: translateY(-2px);
@@ -174,6 +205,8 @@
       font-weight: 800;
       color: var(--moac-navy);
       line-height: 1.15;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
     .scorecard-diff {
       font-size: 0.74rem;
@@ -182,6 +215,9 @@
       padding: 2px 6px;
       border-radius: 9999px;
       white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .diff-up {
       color: #065f46;
@@ -198,15 +234,17 @@
     /* กราฟ 2 คอลัมน์ */
     .main-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr);
       gap: 14px;
       margin-bottom: 14px;
+      min-width: 0;
     }
     .panel {
       border: 1.5px solid var(--border-green);
       border-radius: 6px;
       background: #ffffff;
       padding: 12px;
+      min-width: 0;
     }
     .panel-header {
       display: flex;
@@ -217,23 +255,33 @@
       border-bottom: 1px solid #e2e8f0;
       padding-bottom: 6px;
       flex-wrap: wrap;
+      min-width: 0;
     }
     .panel-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--moac-navy);
       margin: 0;
+      min-width: 0;
+    }
+    .dual-metric-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
     .chart-wrap {
       position: relative;
       height: 300px;
       width: 100%;
+      min-width: 0;
     }
     /* ตารางเปรียบเทียบ Pivot */
     .table-container {
       overflow-x: auto;
       border: 1.5px solid var(--border-green);
       border-radius: 6px;
+      max-width: 100%;
     }
     .table-container::-webkit-scrollbar {
       height: 8px;
@@ -302,13 +350,13 @@
         text-align: center;
       }
       .control-bar {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .scorecards-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
       .main-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
     @media (max-width: 640px) {
@@ -316,34 +364,35 @@
         padding: 8px;
       }
       .control-bar {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .scorecards-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
   </style>
 </head>
 <body>
+  <div class="dashboard-container">
+    <!-- Top Lime-Green Gradient Banner -->
+    <header class="top-banner">
+      <!-- กลุ่มโลโก้ 2 รูปเรียงข้างกันด้านซ้าย -->
+      <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+        <img src="./02.png" alt="ตรากระทรวงเกษตรและสหกรณ์" style="height: 52px; width: auto; object-fit: contain;">
+        <img src="./D64D2ED5-9DCB-49F7-89FB-10756DFFFFED.png" alt="โลโก้สำนักงานเกษตรและสหกรณ์จังหวัดอุตรดิตถ์" style="height: 52px; width: auto; object-fit: contain; border-radius: 50%;">
+      </div>
 
-  <header class="top-banner" style="display: flex; align-items: center; justify-content: space-between; gap: 14px;">
-  <!-- กลุ่มโลโก้ 2 รูปเรียงข้างกันด้านซ้าย -->
-  <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
-    <img src="./02.png" alt="ตรากระทรวงเกษตรและสหกรณ์" style="height: 52px; width: auto; object-fit: contain;">
-    <img src="./D64D2ED5-9DCB-49F7-89FB-10756DFFFFED.png" alt="โลโก้สำนักงานเกษตรและสหกรณ์จังหวัดอุตรดิตถ์" style="height: 52px; width: auto; object-fit: contain; border-radius: 50%;">
-  </div>
+      <div class="text-center flex-1" style="min-width: 0;">
+        <h1 class="text-lg sm:text-2xl font-extrabold text-[#0c2461] m-0 leading-snug">
+          ข้อมูลเปรียบเทียบย้อนหลังการผลิตสินค้าเกษตรที่สำคัญของจังหวัดอุตรดิตถ์ (ด้านพืช)
+        </h1>
+        <div class="text-xs sm:text-sm text-[#1e3a8a] font-bold mt-1" id="subHeaderText">
+          ชนิดพืช: ทุเรียนหมอนทอง | ช่วงเวลาเปรียบเทียบย้อนหลัง 10 ปี (2559/60 ถึง 2568/69)
+        </div>
+      </div>
 
-  <div class="text-center flex-1" style="min-width: 0;">
-    <h1 class="text-lg sm:text-2xl font-extrabold text-[#0c2461] m-0 leading-snug">
-      ข้อมูลเปรียบเทียบย้อนหลังการผลิตสินค้าเกษตรที่สำคัญของจังหวัดอุตรดิตถ์ (ด้านพืช)
-    </h1>
-    <div class="text-xs sm:text-sm text-[#1e3a8a] font-bold mt-1" id="subHeaderText">
-      ชนิดพืช: ทุเรียนหมอนทอง | ช่วงเวลาเปรียบเทียบย้อนหลัง 10 ปี (2559/60 ถึง 2568/69)
-    </div>
-  </div>
-
-  <div class="badge-agency" style="flex-shrink: 0;">ปีการผลิต 2559/60 - 2569/70</div>
-</header>
+      <div class="badge-agency">ปีการผลิต 2559/60 - 2569/70</div>
+    </header>
 
     <!-- 4-Column Control Bar -->
     <section class="control-bar">
@@ -411,7 +460,7 @@
       <div class="panel">
         <div class="panel-header">
           <h3 class="panel-title" id="barChartTitle">เปรียบเทียบมูลค่า (ล้านบาท) รายปี</h3>
-          <select id="metricSelector" class="control-select" style="width: auto; padding: 5px 10px; font-size: 0.84rem;">
+          <select id="metricSelector" class="mini-select" style="color: #0c2461;">
             <option value="มูลค่า (ล้านบาท)" selected>ตัวชี้วัด: มูลค่า (ล้านบาท)</option>
             <option value="ผลผลิต (ตัน)">ตัวชี้วัด: ผลผลิต (ตัน)</option>
             <option value="ราคาเฉลี่ย (บาท/กก.)">ตัวชี้วัด: ราคาเฉลี่ย (บาท/กก.)</option>
@@ -426,10 +475,30 @@
         </div>
       </div>
 
-      <!-- Right Panel: Dual-axis Line Chart -->
+      <!-- Right Panel: Dual-axis Line Chart with 2 independent metric dropdowns -->
       <div class="panel">
         <div class="panel-header">
-          <h3 class="panel-title">แนวโน้มราคาเฉลี่ย (บาท/กก.) เทียบผลผลิตต่อไร่ (กก.)</h3>
+          <h3 class="panel-title" id="lineChartTitle">แนวโน้มราคาเฉลี่ย (บาท/กก.) เทียบผลผลิตต่อไร่ (กก.)</h3>
+          <div class="dual-metric-controls">
+            <select id="lineMetricLeft" class="mini-select" style="color: #b45309; border-color: #f59e0b;" title="เลือกตัวชี้วัดแกนซ้าย (เส้นสีส้ม)">
+              <option value="ราคาเฉลี่ย (บาท/กก.)" selected>ซ้าย: ราคาเฉลี่ย (บาท/กก.)</option>
+              <option value="ผลผลิตต่อไร่ (กก.)">ซ้าย: ผลผลิตต่อไร่ (กก.)</option>
+              <option value="ผลผลิต (ตัน)">ซ้าย: ผลผลิต (ตัน)</option>
+              <option value="มูลค่า (ล้านบาท)">ซ้าย: มูลค่า (ล้านบาท)</option>
+              <option value="พื้นที่เพาะปลูก (ไร่)">ซ้าย: พื้นที่เพาะปลูก (ไร่)</option>
+              <option value="พื้นที่เก็บเกี่ยว (ไร่)">ซ้าย: พื้นที่เก็บเกี่ยว (ไร่)</option>
+              <option value="จำนวนเกษตรกร (ราย)">ซ้าย: จำนวนเกษตรกร (ราย)</option>
+            </select>
+            <select id="lineMetricRight" class="mini-select" style="color: #0369a1; border-color: #0284c7;" title="เลือกตัวชี้วัดแกนขวา (เส้นสีฟ้า)">
+              <option value="ผลผลิตต่อไร่ (กก.)" selected>ขวา: ผลผลิตต่อไร่ (กก.)</option>
+              <option value="ราคาเฉลี่ย (บาท/กก.)">ขวา: ราคาเฉลี่ย (บาท/กก.)</option>
+              <option value="ผลผลิต (ตัน)">ขวา: ผลผลิต (ตัน)</option>
+              <option value="มูลค่า (ล้านบาท)">ขวา: มูลค่า (ล้านบาท)</option>
+              <option value="พื้นที่เพาะปลูก (ไร่)">ขวา: พื้นที่เพาะปลูก (ไร่)</option>
+              <option value="พื้นที่เก็บเกี่ยว (ไร่)">ขวา: พื้นที่เก็บเกี่ยว (ไร่)</option>
+              <option value="จำนวนเกษตรกร (ราย)">ขวา: จำนวนเกษตรกร (ราย)</option>
+            </select>
+          </div>
         </div>
         <div class="chart-wrap">
           <canvas id="trendLineChart"></canvas>
@@ -686,6 +755,8 @@
     const cropSelect = document.getElementById("cropSelect");
     const baseYearSelect = document.getElementById("baseYearSelect");
     const metricSelector = document.getElementById("metricSelector");
+    const lineMetricLeft = document.getElementById("lineMetricLeft");
+    const lineMetricRight = document.getElementById("lineMetricRight");
 
     function formatNum(val, digits = 2) {
       if (val === null || val === undefined || isNaN(val)) return "0";
@@ -725,7 +796,6 @@
       const baseYrIdx = parseInt(baseYearSelect.value, 10);
       const startYrIdx = Math.max(1, baseYrIdx - selectedYearsCount + 1);
 
-      // ดึงข้อมูลของพืชที่เลือกตามช่วงปีและรวมค่ากรณีมีหลายรุ่น/รอบในปีเดียวกัน
       const cropRows = RAW_DATA.filter(
         d => d["ชนิดพืช"] === crop && d["ลำดับปี"] >= startYrIdx && d["ลำดับปี"] <= baseYrIdx
       );
@@ -751,7 +821,6 @@
         }
       });
 
-      // สร้างรายการให้ครบทุกปีในช่วงที่เลือก แม้บางปีพืชนั้นจะยังไม่มีข้อมูล (เติมค่า 0)
       const series = [];
       for (let yr = startYrIdx; yr <= baseYrIdx; yr++) {
         if (byYearMap[yr]) {
@@ -863,7 +932,15 @@
         }
       });
 
-      // อัปเดตกราฟเส้นแกนคู่ (ราคาเฉลี่ย vs ผลผลิตต่อไร่)
+      // อัปเดตกราฟเส้นแกนคู่แบบเลือกอิสระ 2 ตัวชี้วัด (ซ้าย = สีส้ม, ขวา = สีฟ้า)
+      const leftKey = lineMetricLeft.value;
+      const rightKey = lineMetricRight.value;
+      const leftMeta = METRICS.find(m => m.key === leftKey) || { key: leftKey, label: leftKey, digits: 2 };
+      const rightMeta = METRICS.find(m => m.key === rightKey) || { key: rightKey, label: rightKey, digits: 2 };
+
+      document.getElementById("lineChartTitle").textContent =
+        `แนวโน้ม${leftMeta.label} เทียบ${rightMeta.label}`;
+
       const lineCtx = document.getElementById("trendLineChart").getContext("2d");
       if (lineChartInstance) lineChartInstance.destroy();
 
@@ -873,8 +950,8 @@
           labels: yrLabels,
           datasets: [
             {
-              label: "ราคาเฉลี่ย (บาท/กก.)",
-              data: series.map(s => s["ราคาเฉลี่ย (บาท/กก.)"]),
+              label: leftMeta.label,
+              data: series.map(s => s[leftKey]),
               borderColor: "#d97706",
               backgroundColor: "rgba(245, 158, 11, 0.2)",
               yAxisID: "y",
@@ -884,8 +961,8 @@
               pointBackgroundColor: "#d97706"
             },
             {
-              label: "ผลผลิตต่อไร่ (กก.)",
-              data: series.map(s => s["ผลผลิตต่อไร่ (กก.)"]),
+              label: rightMeta.label,
+              data: series.map(s => s[rightKey]),
               borderColor: "#0284c7",
               backgroundColor: "rgba(2, 132, 199, 0.15)",
               yAxisID: "y1",
@@ -903,6 +980,14 @@
           plugins: {
             legend: {
               labels: { font: { family: "Sarabun", weight: "700", size: 12 }, usePointStyle: true }
+            },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const meta = ctx.datasetIndex === 0 ? leftMeta : rightMeta;
+                  return `${meta.label}: ${formatNum(ctx.parsed.y, meta.digits)}`;
+                }
+              }
             }
           },
           scales: {
@@ -911,7 +996,7 @@
               position: "left",
               title: {
                 display: true,
-                text: "ราคาเฉลี่ย (บาท/กก.)",
+                text: leftMeta.label,
                 color: "#b45309",
                 font: { family: "Sarabun", weight: "bold", size: 11 }
               },
@@ -923,7 +1008,7 @@
               grid: { drawOnChartArea: false },
               title: {
                 display: true,
-                text: "ผลผลิตต่อไร่ (กก.)",
+                text: rightMeta.label,
                 color: "#0369a1",
                 font: { family: "Sarabun", weight: "bold", size: 11 }
               },
@@ -963,7 +1048,6 @@
           tbody += `<td style="${isBase ? "font-weight:800; color:#0c2461;" : ""}">${formatNum(s[m.key], m.digits)}</td>`;
         });
 
-        // คอลัมน์เปลี่ยนแปลงปีก่อนหน้า -> ปีฐาน
         if (series.length >= 2) {
           const v1 = series[series.length - 2][m.key] || 0;
           const v2 = series[series.length - 1][m.key] || 0;
@@ -978,7 +1062,6 @@
           }
         }
 
-        // คอลัมน์เปลี่ยนแปลงรวมช่วงที่เลือก (ปีแรก -> ปีฐาน) เมื่อเลือก >= 3 ปี
         if (series.length >= 3) {
           const vFirst = series[0][m.key] || 0;
           const vLast = series[series.length - 1][m.key] || 0;
@@ -1007,6 +1090,8 @@
     cropSelect.addEventListener("change", updateDashboard);
     baseYearSelect.addEventListener("change", updateDashboard);
     metricSelector.addEventListener("change", updateDashboard);
+    lineMetricLeft.addEventListener("change", updateDashboard);
+    lineMetricRight.addEventListener("change", updateDashboard);
 
     document.querySelectorAll(".year-pill").forEach(btn => {
       btn.addEventListener("click", () => {
